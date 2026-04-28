@@ -1,0 +1,15 @@
+[tool.ruff]
+line-length=100
+select=["E","F","W","I"]
+exclude=["third_party/","build/"]
+
+[tool.black]
+line-length=100
+
+[tool.pytest.ini_options]
+testpaths=["tests"]
+addopts="-v --tb=short"
+
+[tool.coverage.run]
+source=["pipeline"]
+omit=["tests/*"]

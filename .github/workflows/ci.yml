@@ -1,0 +1,29 @@
+name: CI
+on:
+  push:    { branches: [main], paths: ["pipeline/**","tests/**"] }
+  pull_request: { branches: [main] }
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy: { matrix: { python: ["3.10","3.11"] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ matrix.python }}", cache: pip }
+      - run: pip install torch==2.3.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements.txt pytest pytest-cov
+      - run: pytest tests/unit/ -v --tb=short --cov=pipeline --cov-report=xml
+      - uses: codecov/codecov-action@v4
+        if:   matrix.python == '3.11'
+        with: { token: "${{ secrets.CODECOV_TOKEN }}" }
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install ruff black
+      - run: ruff check pipeline/ tests/
+      - run: black --check pipeline/ tests/

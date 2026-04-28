@@ -1,0 +1,29 @@
+# Core ML — CPU-only torch for pipeline (saves download time)
+torch>=2.3.0
+transformers>=4.44.0
+datasets>=2.19.0
+accelerate>=0.30.0
+sentencepiece>=0.2.0
+tokenizers>=0.19.0
+
+# Quantization
+bitsandbytes>=0.43.0
+
+# Evaluation
+lm-eval>=0.4.2
+
+# Utilities
+tqdm>=4.66.0
+numpy>=1.26.0
+omegaconf>=2.3.0
+rich>=13.7.0
+typer>=0.12.0
+pyyaml>=6.0.1
+
+# Dev / Testing
+pytest>=8.2.0
+pytest-cov>=5.0.0
+black>=24.4.0
+ruff>=0.4.0
+mypy>=1.10.0
+pre-commit>=3.7.0

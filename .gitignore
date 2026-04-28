@@ -1,0 +1,66 @@
+__pycache__/ *.pyc .venv/ venv/
+artifacts/*.pte artifacts/*.pt artifacts/*.bin
+!artifacts/.gitkeep
+.gradle/ build/ android/build/ android/app/build/
+android/local.properties *.jks *.apk
+.idea/ .vscode/ .DS_Store
+third_party/executorch/
+*.log htmlcov/ .coverage coverage.xml .mypy_cache/ .ruff_cache/ .pytest_cache/
+# Android C++ / NDK build artifacts
+.cxx/
+.externalNativeBuild/
+# Catch-all for large model binaries in any folder
+*.pt
+*.pte
+*.bin
+*.ptl
+*.onnx
+# Windows system files
+Thumbs.db
+desktop.ini
+
+# # Byte-compiled / optimized / DLL files
+# __pycache__/
+# *.py[cod]
+# *$py.class
+# .venv/
+# venv/
+
+# # Large Model Artifacts
+# *.pt
+# *.pte
+# *.bin
+# *.ptl
+# *.onnx
+# !artifacts/.gitkeep
+
+# # Android Build files
+# .gradle/
+# build/
+# **/build/
+# captures/
+# .externalNativeBuild/
+# .cxx/
+# local.properties
+
+# # Android Signing & Secrets
+# *.jks
+# *.keystore
+# google-services.json
+
+# # IDEs and OS
+# .idea/
+# .vscode/
+# *.iml
+# .DS_Store
+# Thumbs.db
+# desktop.ini
+
+# # Submodules & External
+# third_party/executorch/
+# platform-tools/
+
+# # Logs and Coverage
+# *.log
+# htmlcov/
+# .coverage

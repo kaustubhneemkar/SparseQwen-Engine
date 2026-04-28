@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="colab_upload">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/colab_upload.zip!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

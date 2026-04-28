@@ -1,0 +1,10 @@
+{
+  "model_name": "Qwen/Qwen2.5-1.5B-Instruct",
+  "pruning": "wanda_2:4_50pct",
+  "quantization": "w4a8_group64",
+  "max_seq_length": 256,
+  "vocab_size": 151643,
+  "hidden_size": 1536,
+  "num_layers": 28,
+  "num_heads": 12
+}

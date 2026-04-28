@@ -1,0 +1,52 @@
+# ─── EdgeLLM Config — Samsung Galaxy M12 (SM-M127G) ─────────────────────
+device:
+  name: "Samsung Galaxy M12"
+  soc: "Exynos 850"
+  cpu: "8x Cortex-A55 (4x2.0GHz + 4x1.6GHz)"
+  ram_gb: 6
+  ram_available_gb: 2.6
+  android_api: 30
+  has_npu: false
+
+model:
+  name: "Qwen/Qwen2.5-1.5B-Instruct"
+  torch_dtype: "float16"
+  fallbacks:
+    - "HuggingFaceTB/SmolLM2-1.7B-Instruct"
+    - "TinyLlama/TinyLlama-1.1B-Chat-v1.0"
+
+pruning:
+  algorithm: "wanda"
+  sparsity_ratio: 0.5
+  sparsity_type: "2:4"
+  calibration_dataset: "wikitext2"
+  num_calibration_samples: 64
+  seqlen: 512
+
+quantization:
+  mode: "w4a8"
+  weight_bits: 4
+  activation_bits: 8
+  group_size: 64
+  symmetric: false
+  use_gptq: false
+  act_quant_method: "dynamic"
+
+export:
+  backend: "xnnpack"
+  max_seq_length: 256
+  use_kv_cache: true
+  output_dir: "./artifacts"
+  model_filename: "qwen_w4a8_sparse.pte"
+  tokenizer_filename: "tokenizer.json"
+
+android:
+  min_sdk: 26
+  target_sdk: 34
+  abi_filters: ["arm64-v8a"]
+  num_threads: 4
+  max_new_tokens: 128
+  temperature: 0.7
+  top_p: 0.9
+  top_k: 40
+  kv_cache_mb: 48
